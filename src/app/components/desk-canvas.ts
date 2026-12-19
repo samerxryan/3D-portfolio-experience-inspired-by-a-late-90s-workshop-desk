@@ -65,8 +65,8 @@ export class DeskCanvas implements OnDestroy {
   readonly staticMode = input<boolean>(false);
   readonly lampEnabled = input<boolean>(true);
   readonly reducedMotion = input<boolean>(false);
-  readonly posterImage = input<string>('/images/poster-workshop.jpg');
-  readonly fallbackImage = input<string>('/images/desk-fallback.jpg');
+  readonly posterImage = input<string>('images/poster-workshop.jpg');
+  readonly fallbackImage = input<string>('images/desk-fallback.jpg');
   readonly crtState = input<CrtDisplayState | null>(null);
   readonly activeDiskId = input<string | null>('erp-cicd');
   readonly rolodexState = input<RolodexState | null>(null);

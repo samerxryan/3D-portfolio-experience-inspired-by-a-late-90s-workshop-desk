@@ -100,7 +100,24 @@ npm run serve:ssr:app
 
 ## Deployment
 
-### Option 1: Docker (Cloud Run, Railway, Fly.io, VPS)
+### Option 1: GitHub Pages (Automated with GitHub Actions)
+
+This repository includes `.github/workflows/deploy.yml`, which automatically builds the static Angular bundle (`--configuration=github-pages`), sets the matching `--base-href` for your repository name (or `/` for `<username>.github.io`), adds `404.html` and `.nojekyll`, and publishes to GitHub Pages on every push to `main`.
+
+1. Push this repository to GitHub (default branch: `main`).
+2. Open your repository **Settings → Pages**.
+3. Under **Build and deployment → Source**, select **GitHub Actions**.
+4. Open the **Actions** tab (or push a commit to `main`) — once **Deploy to GitHub Pages** turns green, your live URL appears right inside the workflow job and under **Settings → Pages**:
+   - Project repo: `https://<username>.github.io/<repo-name>/`
+   - User site repo (`<username>.github.io`): `https://<username>.github.io/`
+
+You can test the exact static GitHub Pages bundle locally with:
+
+```bash
+npm run build:pages
+```
+
+### Option 2: Docker (Cloud Run, Railway, Fly.io, VPS)
 
 This repository includes a multi-stage `Dockerfile` configured to serve the compiled Angular SSR app on `PORT` (default `4000`):
 
@@ -109,7 +126,7 @@ docker build -t samer-portfolio .
 docker run -p 4000:4000 samer-portfolio
 ```
 
-### Option 2: Node.js Hosting (Render, Railway, etc.)
+### Option 3: Node.js Hosting (Render, Railway, etc.)
 
 - **Build command**: `npm install && npm run build`
 - **Start command**: `npm run serve:ssr:app`

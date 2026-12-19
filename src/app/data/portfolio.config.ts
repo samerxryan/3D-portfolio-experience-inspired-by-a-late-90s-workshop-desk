@@ -72,7 +72,7 @@ export interface ContactTabItem {
   icon: string;
 }
 
-const CV_PDF_URL = '/assets/aistudio/CV_Samer_Rayen_Ncib_Cloud_DevOpsdocx_ecea1d16.pdf';
+const CV_PDF_URL = 'assets/aistudio/CV_Samer_Rayen_Ncib_Cloud_DevOpsdocx_ecea1d16.pdf';
 
 export const PORTFOLIO_CONFIG = {
   brand: {
@@ -95,8 +95,8 @@ export const PORTFOLIO_CONFIG = {
     {id: 'contact', label: 'Contact', href: '#contact'},
   ] as NavItem[],
   images: {
-    deskFallback: '/images/desk-fallback.jpg',
-    posterWorkshop: '/images/poster-workshop.jpg',
+    deskFallback: 'images/desk-fallback.jpg',
+    posterWorkshop: 'images/poster-workshop.jpg',
   },
   work: {
     kicker: '01 / Academic Projects',
@@ -233,7 +233,7 @@ export const PORTFOLIO_CONFIG = {
     heading: 'About',
     windowTitle: 'samer.pict',
     bio: "Cloud & DevOps and full-stack engineer focused on infrastructure automation, virtualization, and reliable web delivery. Through roles spanning systems administration at ATCT, network supervision at Tunisie Telecom, industrial monitoring platforms at CPG, and freelance development, I build practical systems from bare infrastructure and CI/CD pipelines up to responsive user interfaces.",
-    portraitImage: '/assets/aistudio/photo_2026-12-19_20-27-26_cd09c69f.jpg',
+    portraitImage: 'assets/aistudio/photo_2026-12-19_20-27-26_cd09c69f.jpg',
     portraitAlt: 'Portrait of Samer Rayen Ncib',
     skillsLabel: 'Technical skills',
     skills: [
