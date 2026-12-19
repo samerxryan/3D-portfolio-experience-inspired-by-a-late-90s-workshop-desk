@@ -1,0 +1,523 @@
+<a
+  href="#main-content"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-14 focus:left-3 focus:z-50 focus:border-2 focus:border-[#0e1212] focus:bg-[#f2efe6] focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-[#0e1212]"
+>
+  Skip to main content
+</a>
+
+<!-- Crisp System 7 cream top bar matching reference screenshots -->
+<app-workshop-header
+  [monogram]="config.brand.monogram"
+  [brandName]="config.brand.name"
+  [navItems]="config.navigation"
+  [resumeLabel]="config.brand.resumeCta"
+  [exploreLabel]="config.brand.topCta"
+  [soundEnabled]="soundEnabled()"
+  [activeSection]="activeSection() === 'experience' ? 'about' : activeSection()"
+  (navigateTo)="scrollToSection($event)"
+  (resumeClicked)="drawerMode.set('resume')"
+  (exploreClicked)="scrollToSection('work')"
+  (soundToggled)="toggleSound()"
+/>
+
+<!-- Quiet toast notification -->
+@if (notice(); as msg) {
+  <div
+    role="status"
+    aria-live="polite"
+    class="retro-shadow fixed bottom-5 left-5 z-50 border-2 border-[#0e1212] bg-[#f2efe6] px-4 py-2 text-xs font-medium text-[#0e1212]"
+  >
+    {{ msg }}
+  </div>
+}
+
+<!-- TRUE 2-COLUMN SPLIT LAYOUT: scrolling left pixel-dithered content + fixed right 3D workshop desk -->
+<div class="flex min-h-screen flex-col pt-12 lg:flex-row">
+  <!-- LEFT SCROLLING COLUMN (~62% on desktop) -->
+  <main
+    id="main-content"
+    class="pixel-dither-bg relative z-10 w-full border-b-2 border-[#0e1212] lg:w-[60%] lg:border-r-2 lg:border-b-0 xl:w-[62%]"
+  >
+    <!-- 1. HERO (matches 1_41366bf8.png) -->
+    <section
+      id="hero"
+      class="pixel-dither-hero relative flex min-h-[calc(100vh-3rem)] flex-col justify-between px-6 py-12 sm:px-12 lg:px-16"
+    >
+      <div class="h-6"></div>
+
+      <div class="max-w-xl">
+        <p class="flex items-center gap-2.5 text-xs font-medium text-[#d8e0de]">
+          <span aria-hidden="true" class="inline-block h-2 w-2 bg-[#19a8a0]"></span>
+          <span>{{ config.brand.availability }}</span>
+        </p>
+
+        <h1
+          class="font-pixel mt-5 text-[clamp(2.2rem,4.7vw,3.95rem)] leading-[1.08] tracking-tight text-[#f4f1e8]"
+        >
+          <span class="block">{{ config.brand.firstName }}</span>
+          <span class="block">{{ config.brand.lastName }}</span>
+        </h1>
+
+        <p class="mt-6 max-w-[44ch] text-base leading-relaxed text-[#cfd6d4] sm:text-[17px]">
+          {{ config.brand.roleLine }}
+        </p>
+
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            (click)="scrollToSection('work')"
+            class="retro-shadow inline-flex min-h-[46px] items-center gap-2 border-2 border-[#0e1212] bg-[#0b7a75] px-6 py-2.5 font-mono text-sm font-semibold text-[#f4f1e8] transition-colors hover:bg-[#0e938d]"
+          >
+            <span>{{ config.brand.heroCta }}</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        (click)="scrollToSection('work')"
+        class="mt-12 inline-flex w-fit items-center gap-2 font-mono text-xs text-[#c7cfcd] transition-colors hover:text-[#19a8a0]"
+      >
+        <span aria-hidden="true">↓</span>
+        <span>{{ config.brand.scrollPrompt }}</span>
+      </button>
+    </section>
+
+    <!-- Mobile inline 3D desk preview right after Hero on narrow screens -->
+    <div class="h-[340px] w-full border-y-2 border-[#0e1212] sm:h-[400px] lg:hidden">
+      @if (!isDesktop()) {
+        <app-desk-canvas
+          [scrollProgress]="scrollProgress()"
+          [staticMode]="staticMode()"
+          [lampEnabled]="lampEnabled()"
+          [reducedMotion]="reducedMotion()"
+          [posterImage]="config.images.posterWorkshop"
+          [fallbackImage]="config.images.deskFallback"
+          [crtState]="crtState()"
+          [activeDiskId]="activeDiskId()"
+          [rolodexState]="rolodexState()"
+          [showDiskBubble]="activeSection() === 'work'"
+          [bubbleLabel]="activeBubbleLabel()"
+          (diskSelected)="onDeskDiskSelect($event)"
+        />
+      }
+    </div>
+
+    <!-- 2. WORK SECTION (matches 2_d5de0db2.png) -->
+    <section
+      id="work"
+      class="scroll-mt-12 px-6 py-20 sm:px-12 lg:px-14"
+    >
+      <p class="font-mono text-xs font-medium text-[#19a8a0]">{{ config.work.kicker }}</p>
+      <h2 class="font-pixel mt-2 text-3xl text-[#f4f1e8] sm:text-4xl">
+        {{ config.work.heading }}
+      </h2>
+      <p class="mt-4 max-w-[52ch] text-[15px] leading-relaxed text-[#cfd6d4]">
+        {{ config.work.intro }}
+      </p>
+
+      <div class="mt-10 flex flex-col gap-9">
+        @for (project of config.work.projects; track project.id) {
+          <article
+            (mouseenter)="onDeskDiskSelect(project.id)"
+            class="retro-card retro-shadow overflow-hidden transition-transform duration-150 hover:-translate-y-0.5"
+          >
+            <!-- Crisp project-matched architecture & terminal preview -->
+            <div class="border-b-2 border-[#0e1212] bg-[#f2efe6] p-2.5 sm:p-3">
+              <div class="overflow-hidden border border-[#0e1212] bg-[#0c1213]">
+                <app-project-preview
+                  [projectId]="project.id"
+                  [alt]="project.title + ' — ' + project.tagline"
+                />
+              </div>
+            </div>
+
+            <!-- Signature crisp teal stripe bar between image and metadata -->
+            <div class="h-1.5 w-full bg-[#0b7a75]"></div>
+
+            <div class="p-5 sm:p-6">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <h3 class="font-pixel text-xl text-[#0e1212] sm:text-2xl">
+                  {{ project.title }}
+                </h3>
+                <span class="font-mono-tabular text-xs text-[#4b4e4d]">
+                  {{ project.date }}
+                </span>
+              </div>
+
+              <p class="mt-2.5 max-w-[54ch] text-sm leading-relaxed text-[#1f2323]">
+                {{ project.tagline }}
+              </p>
+
+              <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-3 text-xs">
+                  <span class="border border-[#0e1212] bg-[#ffffff] px-2.5 py-1 font-medium text-[#0e1212]">
+                    {{ project.stat }}
+                  </span>
+                  <span class="text-[#565958]">{{ project.role }}</span>
+                </div>
+
+                <button
+                  type="button"
+                  (click)="selectedProject.set(project)"
+                  class="inline-flex items-center gap-1 font-mono text-xs font-semibold text-[#0b7a75] transition-colors hover:text-[#0e1212]"
+                >
+                  <span>Case study</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    </section>
+
+    <!-- 3. ABOUT SECTION (matches 3_be9faf9a.png) -->
+    <section
+      id="about"
+      class="scroll-mt-12 border-t border-white/10 px-6 py-20 sm:px-12 lg:px-14"
+    >
+      <p class="font-mono text-xs font-medium text-[#19a8a0]">{{ config.about.kicker }}</p>
+      <h2 class="font-pixel mt-2 text-3xl text-[#f4f1e8] sm:text-4xl">
+        {{ config.about.heading }}
+      </h2>
+
+      <!-- Portrait window + bio -->
+      <div class="mt-8 grid items-stretch gap-7 sm:grid-cols-[220px_1fr]">
+        <app-pixel-portrait
+          [imageSrc]="config.about.portraitImage"
+          [monogram]="config.brand.monogram"
+          [alt]="config.about.portraitAlt"
+          [title]="config.about.windowTitle"
+        />
+        <div class="flex flex-col justify-between gap-4">
+          <p class="max-w-[46ch] text-[15px] leading-[1.7] text-[#e0e4e2] sm:text-base">
+            {{ config.about.bio }}
+          </p>
+          <p class="font-mono text-xs text-[#7edcd6]">
+            {{ config.about.languages }}
+          </p>
+        </div>
+      </div>
+
+      <!-- What I work with + interactive System 7 stack.app widget -->
+      <div class="mt-10 grid items-end gap-8 md:grid-cols-[1fr_232px]">
+        <div>
+          <p class="mb-3 font-mono text-xs text-[#9aa3a1]">{{ config.about.skillsLabel }}</p>
+          <div class="flex flex-wrap gap-2">
+            @for (skill of config.about.skills; track skill.id) {
+              <button
+                type="button"
+                (click)="selectSkill(skill)"
+                class="inline-flex items-center gap-1.5 border border-[#0e1212] px-2.5 py-1.5 font-mono text-xs font-semibold transition-colors"
+                [class]="
+                  activeSkill().id === skill.id
+                    ? 'bg-[#0b7a75] text-[#f4f1e8]'
+                    : 'bg-[#eae6dc] text-[#111515] hover:bg-[#ffffff]'
+                "
+              >
+                <app-skill-logo
+                  [skillId]="skill.id"
+                  [active]="activeSkill().id === skill.id"
+                  [size]="16"
+                />
+                <span>{{ skill.label }}</span>
+              </button>
+            }
+          </div>
+          <p class="mt-3 text-xs text-[#aeb6b4]">
+            {{ activeSkill().category }} · {{ activeSkill().label }}: {{ activeSkill().description }}
+          </p>
+        </div>
+
+        <app-stack-app-window
+          [activeSkill]="activeSkill()"
+          [reducedMotion]="reducedMotion()"
+          (cycleRequested)="cycleSkill()"
+        />
+      </div>
+
+      <!-- Education & Certifications (from CV page 2) -->
+      <div class="retro-card retro-shadow mt-10 p-5 sm:p-6">
+        <div class="grid gap-6 md:grid-cols-2">
+          <div>
+            <h3 class="font-pixel text-sm text-[#0e1212]">Education</h3>
+            <div class="mt-3 divide-y divide-[#0e1212]/15">
+              @for (edu of config.about.education; track edu.school + edu.period) {
+                <div class="py-2.5 first:pt-0">
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <span class="text-xs font-semibold text-[#0e1212]">{{ edu.school }}</span>
+                    <span class="font-mono-tabular text-[11px] text-[#565958]">{{ edu.period }}</span>
+                  </div>
+                  <p class="mt-0.5 text-[11px] text-[#252929]">{{ edu.degree }}</p>
+                  <p class="text-[11px] text-[#0b7a75]">{{ edu.detail }}</p>
+                </div>
+              }
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-pixel text-sm text-[#0e1212]">Certifications &amp; Training</h3>
+            <ul class="mt-3 space-y-2 text-[11px] leading-relaxed text-[#252929]">
+              @for (cert of config.about.certifications; track cert) {
+                <li class="flex items-start gap-2">
+                  <span aria-hidden="true" class="mt-1 inline-block h-1.5 w-1.5 shrink-0 bg-[#0b7a75]"></span>
+                  <span>{{ cert }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Resume PDF + LinkedIn / GitHub row -->
+      <div class="mt-10 flex flex-wrap items-center gap-5">
+        <a
+          [href]="config.brand.cvUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="retro-shadow inline-flex min-h-[44px] items-center gap-2 border-2 border-[#0e1212] bg-[#eae6dc] px-5 py-2.5 font-mono text-xs font-semibold text-[#111515] transition-colors hover:bg-[#ffffff]"
+        >
+          <span aria-hidden="true">↓</span>
+          <span>Resume (PDF)</span>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/samer-ryan-ncib-984b9b278/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs font-semibold text-[#19a8a0] underline decoration-[#19a8a0] underline-offset-4 hover:text-[#f4f1e8]"
+        >
+          LinkedIn
+        </a>
+
+        <a
+          href="https://github.com/samerxryan"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-xs font-semibold text-[#19a8a0] underline decoration-[#19a8a0] underline-offset-4 hover:text-[#f4f1e8]"
+        >
+          GitHub
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIENCE LEDGER (matches 4_5db7886d.png) -->
+    <section
+      id="experience"
+      class="scroll-mt-12 px-6 py-20 sm:px-12 lg:px-14"
+    >
+      <h2 class="font-pixel text-2xl text-[#f4f1e8] sm:text-3xl">
+        {{ config.experience.heading }}
+      </h2>
+
+      <div class="retro-card retro-shadow mt-7 divide-y divide-[#0e1212]/18">
+        @for (row of config.experience.rows; track row.company) {
+          <div class="grid gap-3 p-5 sm:grid-cols-[165px_1fr_auto] sm:items-start sm:gap-5">
+            <span class="font-mono-tabular text-xs text-[#4b4e4d]">
+              {{ row.dates }}
+            </span>
+
+            <div class="min-w-0">
+              <div class="flex items-center gap-2.5">
+                <span
+                  aria-hidden="true"
+                  class="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-sm border border-[#0e1212]/30 font-sans text-[11px] font-bold"
+                  [style.background-color]="row.badgeColor"
+                  [style.color]="row.badgeInk"
+                >
+                  {{ row.monogram }}
+                </span>
+                <h3 class="font-pixel text-sm text-[#0e1212] sm:text-base">
+                  {{ row.company }}
+                </h3>
+              </div>
+
+              <p class="mt-2 text-xs text-[#4b4e4d]">
+                {{ row.role }}
+                <span aria-hidden="true">·</span>
+                {{ row.location }}
+              </p>
+
+              @if (row.description) {
+                <p class="mt-2 max-w-[46ch] text-xs leading-relaxed text-[#252929]">
+                  {{ row.description }}
+                </p>
+              }
+            </div>
+
+            @if (row.caseStudyId) {
+              <button
+                type="button"
+                (click)="openExperienceCaseStudy(row)"
+                class="inline-flex shrink-0 items-center gap-1 self-start font-mono text-xs font-semibold text-[#0b7a75] underline decoration-[#0b7a75] underline-offset-4 transition-colors hover:text-[#0e1212]"
+              >
+                <span>Case study</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            } @else {
+              <span></span>
+            }
+          </div>
+        }
+      </div>
+    </section>
+
+    <!-- 4. CONTACT WITH INTERACTIVE ROLODEX CARD (matches 5_50e3f596.png) -->
+    <section
+      id="contact"
+      class="scroll-mt-12 border-t border-white/10 px-6 py-20 sm:px-12 lg:px-14"
+    >
+      <p class="font-mono text-xs font-medium text-[#19a8a0]">{{ config.contact.kicker }}</p>
+      <h2 class="font-pixel mt-2 text-3xl text-[#f4f1e8] sm:text-4xl">
+        {{ config.contact.heading }}
+      </h2>
+      <p class="mt-4 max-w-[50ch] text-[15px] leading-relaxed text-[#d4dbda]">
+        {{ config.contact.intro }}
+      </p>
+
+      <!-- Rolodex Tabs -->
+      <div class="mt-10 max-w-xl">
+        <div role="tablist" aria-label="Contact channels" class="flex flex-wrap gap-1">
+          @for (tab of config.contact.tabs; track tab.id) {
+            <button
+              type="button"
+              role="tab"
+              [attr.aria-selected]="activeContactTabId() === tab.id"
+              (click)="selectContactTab(tab.id)"
+              class="inline-flex min-h-[38px] items-center gap-1.5 border-2 border-b-0 border-[#0e1212] px-3.5 py-1.5 font-mono text-[11px] font-semibold transition-colors"
+              [class]="
+                activeContactTabId() === tab.id
+                  ? 'bg-[#0b7a75] text-[#f4f1e8]'
+                  : 'bg-[#eae6dc] text-[#111515] hover:bg-[#ffffff]'
+              "
+            >
+              <mat-icon class="!h-3.5 !w-3.5 !text-[14px]">{{ tab.icon }}</mat-icon>
+              <span>{{ tab.label }}</span>
+            </button>
+          }
+        </div>
+
+        <!-- Lined Cream Rolodex Card -->
+        @let active = activeContactTab();
+        <div
+          role="tabpanel"
+          class="rolodex-lines retro-shadow border-2 border-[#0e1212] border-t-4 border-t-[#0b7a75] p-6 text-[#0e1212]"
+        >
+          <p class="font-mono text-xs text-[#575b5a]">{{ active.heading }}</p>
+          <p class="mt-2 font-mono text-lg font-bold text-[#0e1212] underline decoration-[#0b7a75] decoration-2 underline-offset-4 sm:text-xl">
+            {{ active.value }}
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            @if (active.id === 'resume') {
+              <button
+                type="button"
+                (click)="drawerMode.set('resume')"
+                class="retro-shadow-light inline-flex min-h-[40px] items-center gap-2 border-2 border-[#0e1212] bg-[#0b7a75] px-4 py-2 font-mono text-xs font-semibold text-[#f4f1e8] hover:bg-[#0e938d]"
+              >
+                <mat-icon class="!h-4 !w-4 !text-[16px]">description</mat-icon>
+                <span>{{ active.primaryLabel }}</span>
+              </button>
+            } @else {
+              <a
+                [href]="active.href"
+                [attr.target]="active.href.startsWith('http') ? '_blank' : null"
+                [attr.rel]="active.href.startsWith('http') ? 'noopener noreferrer' : null"
+                class="retro-shadow-light inline-flex min-h-[40px] items-center gap-2 border-2 border-[#0e1212] bg-[#0b7a75] px-4 py-2 font-mono text-xs font-semibold text-[#f4f1e8] hover:bg-[#0e938d]"
+              >
+                <mat-icon class="!h-4 !w-4 !text-[16px]">{{ active.icon }}</mat-icon>
+                <span>{{ active.primaryLabel }}</span>
+              </a>
+            }
+
+            @if (active.copyValue) {
+              <button
+                type="button"
+                (click)="copyContactValue(active.copyValue)"
+                class="retro-shadow-light inline-flex min-h-[40px] items-center gap-2 border-2 border-[#0e1212] bg-[#eae6dc] px-4 py-2 font-mono text-xs font-semibold text-[#0e1212] hover:bg-[#ffffff]"
+              >
+                <mat-icon class="!h-4 !w-4 !text-[16px]">
+                  {{ copiedEmail() ? 'check' : 'content_copy' }}
+                </mat-icon>
+                <span>{{ copiedEmail() ? 'Copied' : 'Copy' }}</span>
+              </button>
+            }
+          </div>
+        </div>
+      </div>
+
+      <p class="mt-8 flex items-center gap-2 font-mono text-xs text-[#9ca4a2]">
+        <span aria-hidden="true" class="inline-block h-2 w-2 bg-[#0b7a75]"></span>
+        <span>{{ config.contact.availabilityFooter }}</span>
+      </p>
+    </section>
+
+    <!-- FOOTER (matches 5_50e3f596.png) -->
+    <footer class="border-t-2 border-white/10 bg-[#0b0e0e] px-6 py-7 sm:px-12 lg:px-14">
+      <div class="flex flex-col gap-5 text-xs text-[#a5adaa] sm:flex-row sm:items-center sm:justify-between">
+        <div class="space-y-1">
+          <p class="font-semibold text-[#eae6dc]">{{ config.contact.copyright }}</p>
+          <p>{{ config.contact.footerNote }}</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-[#19a8a0]">
+          <button
+            type="button"
+            (click)="drawerMode.set('assets')"
+            class="hover:underline"
+          >
+            Assets
+          </button>
+          <a href="#contact" (click)="$event.preventDefault(); selectContactTab('email'); scrollToSection('contact')" class="hover:underline">Email</a>
+          <a href="https://www.linkedin.com/in/samer-rayen-ncib-984b9b278" target="_blank" rel="noopener noreferrer" class="hover:underline">LinkedIn</a>
+          <a href="https://github.com/samerxryan" target="_blank" rel="noopener noreferrer" class="hover:underline">GitHub</a>
+          <a [href]="config.brand.cvUrl" target="_blank" rel="noopener noreferrer" class="hover:underline">CV PDF</a>
+          <button
+            type="button"
+            (click)="scrollToSection('hero')"
+            class="font-semibold text-[#eae6dc] hover:text-[#19a8a0]"
+          >
+            Back to top ↑
+          </button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- RIGHT STICKY FULL-HEIGHT 3D WORKSHOP DESK VIEWPORT (~38-40% on desktop) -->
+  <aside
+    aria-label="Interactive 3D workshop desk preview"
+    class="hidden h-[calc(100vh-3rem)] lg:sticky lg:top-12 lg:block lg:w-[40%] xl:w-[38%]"
+  >
+    @if (isDesktop()) {
+      <app-desk-canvas
+        [scrollProgress]="scrollProgress()"
+        [staticMode]="staticMode()"
+        [lampEnabled]="lampEnabled()"
+        [reducedMotion]="reducedMotion()"
+        [posterImage]="config.images.posterWorkshop"
+        [fallbackImage]="config.images.deskFallback"
+        [crtState]="crtState()"
+        [activeDiskId]="activeDiskId()"
+        [rolodexState]="rolodexState()"
+        [showDiskBubble]="activeSection() === 'work'"
+        [bubbleLabel]="activeBubbleLabel()"
+        (diskSelected)="onDeskDiskSelect($event)"
+      />
+    }
+  </aside>
+</div>
+
+<!-- Accessible overlay dialogs -->
+<app-case-study-modal
+  [project]="selectedProject()"
+  (closed)="selectedProject.set(null)"
+  (loadOnCrt)="loadProjectOnCrt($event)"
+/>
+
+<app-resume-drawer
+  [openMode]="drawerMode()"
+  (closed)="drawerMode.set(null)"
+/>

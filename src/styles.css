@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/icon?family=Material+Icons');
+@import "tailwindcss";
+
+@theme {
+  --font-pixel: "Silkscreen", monospace;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-sans: "IBM Plex Mono", monospace;
+
+  --color-desk-black: #0a0d0d;
+  --color-cream: #f2efe6;
+  --color-cream-bar: #eae6dc;
+  --color-ink: #0f1313;
+  --color-teal-retro: #0b7a75;
+  --color-teal-bright: #19a8a0;
+  --color-warm-orange: #e05d1a;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background-color: #0a0d0d;
+  color: #e8e5dc;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  overflow-x: clip;
+}
+
+.font-pixel {
+  font-family: "Silkscreen", monospace;
+  font-feature-settings: "zero" 1;
+}
+
+.font-mono-tabular {
+  font-family: "IBM Plex Mono", monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Signature halftone teal pixel dot field seen across hero, about, experience & contact */
+.pixel-dither-bg {
+  background-color: #0a0d0d;
+  background-image:
+    radial-gradient(rgba(18, 138, 132, 0.28) 2px, transparent 2px),
+    radial-gradient(rgba(18, 138, 132, 0.14) 2px, transparent 2px);
+  background-size: 16px 16px;
+  background-position: 0 0, 8px 8px;
+}
+
+.pixel-dither-hero {
+  background-color: #0a0d0d;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(20, 148, 140, 0.26) 0px,
+      rgba(20, 148, 140, 0.26) 3px,
+      transparent 3px,
+      transparent 7px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(10, 13, 13, 0.92) 0px,
+      rgba(10, 13, 13, 0.92) 3px,
+      transparent 3px,
+      transparent 7px
+    );
+}
+
+/* Classic System 7 hard offset drop shadow */
+.retro-shadow {
+  box-shadow: 3px 3px 0 #0a0d0d;
+}
+
+.retro-shadow-light {
+  box-shadow: 2px 2px 0 #1a1d1d;
+}
+
+/* System 7 horizontal striped titlebar */
+.sys7-titlebar {
+  background-color: #eae6dc;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #181b1b 0px,
+    #181b1b 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  background-size: 100% 11px;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Crisp retro cream card with dark rule */
+.retro-card {
+  background-color: #f2efe6;
+  color: #111515;
+  border: 2px solid #0e1212;
+}
+
+/* Pixelated portrait rendering */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Lined Rolodex card paper */
+.rolodex-lines {
+  background-color: #f4f1e8;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 29px,
+    rgba(11, 122, 117, 0.22) 29px,
+    rgba(11, 122, 117, 0.22) 30px
+  );
+}
+
+/* Focus rings for strong keyboard accessibility */
+:focus-visible {
+  outline: 2px solid #19a8a0;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #eae6dc;
+  border-left: 1px solid #111515;
+}
+::-webkit-scrollbar-thumb {
+  background: #b8b3a6;
+  border: 2px solid #eae6dc;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #0b7a75;
+}
