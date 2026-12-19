@@ -27,13 +27,11 @@ jobs:
         with:
           node-version: 22
 
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+
       - name: Install dependencies
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          else
-            npm install
-          fi
+        run: bun install --frozen-lockfile
 
       - name: Resolve GitHub Pages base href
         id: base
@@ -49,7 +47,7 @@ jobs:
           fi
 
       - name: Build static site for GitHub Pages
-        run: npx ng build --configuration=github-pages --base-href="${{ steps.base.outputs.href }}"
+        run: ./node_modules/.bin/ng build --configuration=github-pages --base-href="${{ steps.base.outputs.href }}"
 
       - name: Add SPA fallback and disable Jekyll
         run: |
